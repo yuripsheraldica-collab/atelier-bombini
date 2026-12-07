@@ -1,8 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout, Eyebrow, OliveBand } from "@/components/SiteLayout";
-import doctorAsset from "@/assets/dra-amanda-perfil.jpg.asset.json";
+import doctor from "@/assets/dra-amanda-perfil.webp";
 
-const doctor = doctorAsset.url;
 
 export const Route = createFileRoute("/dra-amanda")({
   head: () => ({

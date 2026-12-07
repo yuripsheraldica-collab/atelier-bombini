@@ -6,7 +6,6 @@ const NAV = [
   { to: "/dra-amanda", label: "Dra. Amanda" },
   { to: "/tratamentos", label: "Tratamentos" },
   { to: "/tecnologia", label: "Tecnologia" },
-  { to: "/resultados", label: "Resultados" },
   { to: "/journal", label: "Journal" },
   { to: "/contato", label: "Contato" },
 ];
@@ -123,12 +122,12 @@ export function SiteLayout({ children, transparentNav = false }: { children: Rea
                 e à privacidade absoluta. Atendimento exclusivo, com hora marcada.
               </p>
               <p className="mt-8 text-[10px] tracking-[0.42em] text-muted-foreground">
-                CRM/SP 000000 · RQE 00000
+                CRM/SP 157.416
               </p>
               <div className="mt-6 flex gap-5 text-[10px] tracking-[0.42em] uppercase text-graphite/80">
-                <a href="https://instagram.com" target="_blank" rel="noreferrer" className="link-underline">Instagram</a>
-                <a href="https://wa.me/5511899999999" target="_blank" rel="noreferrer" className="link-underline">WhatsApp</a>
-                <a href="https://maps.google.com" target="_blank" rel="noreferrer" className="link-underline">Google</a>
+                <a href="https://www.instagram.com/draamandabombini/" target="_blank" rel="noreferrer" className="link-underline">Instagram</a>
+                <a href="https://wa.me/5519995683512" target="_blank" rel="noreferrer" className="link-underline">WhatsApp</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=Av.+Ang%C3%A9lica%2C+2491+S%C3%A3o+Paulo" target="_blank" rel="noreferrer" className="link-underline">Google</a>
               </div>
             </div>
 
@@ -148,15 +147,14 @@ export function SiteLayout({ children, transparentNav = false }: { children: Rea
             <div>
               <p className="text-[10px] tracking-[0.42em] text-muted-foreground">SÃO PAULO</p>
               <ul className="mt-6 space-y-2 text-sm text-graphite/80">
-                <li>Rua dos Jardins, 000</li>
-                <li>Jardim Paulista — SP</li>
-                <li>(11) 89999-9999</li>
+                <li>Av. Angélica, 2491 · Consolação</li>
+                <li>São Paulo — SP · 01227-200</li>
               </ul>
               <p className="mt-8 text-[10px] tracking-[0.42em] text-muted-foreground">LIMEIRA</p>
               <ul className="mt-6 space-y-2 text-sm text-graphite/80">
-                <li>Av. Central, 000</li>
-                <li>Centro — Limeira/SP</li>
-                <li>(19) 89999-9999</li>
+                <li>R. João Kuhl Filho, 101 · Vila São João</li>
+                <li>Limeira — SP · 13480-731</li>
+                <li>WhatsApp (19) 99568-3512</li>
               </ul>
             </div>
 
@@ -195,7 +193,7 @@ function WhatsAppFloat() {
             Atendimento personalizado pelo WhatsApp, com a discrição que você merece.
           </p>
           <a
-            href="https://wa.me/5511899999999?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o."
+            href="https://wa.me/5519995683512?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o."
             target="_blank"
             rel="noreferrer"
             className="btn-olive mt-5 w-full"

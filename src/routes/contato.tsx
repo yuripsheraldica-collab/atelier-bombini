@@ -39,9 +39,9 @@ function Contato() {
           <div className="reveal border-t border-graphite/20 pt-6">
             <h3 className="text-[10px] tracking-[0.42em] uppercase text-olive">Agendamento</h3>
             <ul className="mt-6 space-y-2 text-sm text-graphite/80">
-              <li>(11) 89999-9999</li>
+              <li><a href="https://wa.me/5519995683512" target="_blank" rel="noreferrer" className="link-underline">WhatsApp (19) 99568-3512</a></li>
               <li>contato@amandabombini.com.br</li>
-              <li>São Paulo — SP</li>
+              <li>São Paulo · Limeira</li>
             </ul>
           </div>
           <div className="reveal border-t border-graphite/20 pt-6">
@@ -55,8 +55,8 @@ function Contato() {
           <div className="reveal border-t border-graphite/20 pt-6">
             <h3 className="text-[10px] tracking-[0.42em] uppercase text-olive">Localização</h3>
             <ul className="mt-6 space-y-2 text-sm text-graphite/80">
-              <li>Jardins — São Paulo</li>
-              <li>Endereço completo enviado na confirmação.</li>
+              <li>Av. Angélica, 2491 — Consolação, São Paulo/SP, 01227-200</li>
+              <li>R. João Kuhl Filho, 101 — Vila São João, Limeira/SP, 13480-731</li>
               <li>Estacionamento com manobrista.</li>
             </ul>
           </div>

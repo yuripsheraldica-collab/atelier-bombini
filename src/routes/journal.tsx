@@ -3,6 +3,7 @@ import { SiteLayout, Eyebrow } from "@/components/SiteLayout";
 import j1 from "@/assets/journal1.jpg";
 import j2 from "@/assets/journal2.jpg";
 import j3 from "@/assets/journal3.jpg";
+import { ARTICLES } from "@/lib/articles";
 
 export const Route = createFileRoute("/journal")({
   head: () => ({
@@ -14,11 +15,6 @@ export const Route = createFileRoute("/journal")({
   component: Journal,
 });
 
-const ARTICLES = [
-  { date: "12 MAI 2026", title: "Skincare minimalista: menos é mais.", excerpt: "Por que uma rotina enxuta e bem desenhada entrega resultados mais bonitos do que prateleiras inteiras." },
-  { date: "28 ABR 2026", title: "Bioestimuladores de colágeno: o que saber.", excerpt: "Ciência, tempo e naturalidade — como devolver firmeza sem alterar a identidade do rosto." },
-  { date: "15 ABR 2026", title: "A importância de uma avaliação personalizada.", excerpt: "Antes da tecnologia, o olhar. O ponto de partida de todo protocolo bem-sucedido." },
-];
 
 function Journal() {
   return (
@@ -44,12 +40,12 @@ function Journal() {
         <div className="mx-auto max-w-[1500px] px-6 lg:px-12">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
             {ARTICLES.map((a, i) => (
-              <article key={a.title} className="reveal border-t border-graphite/20 pt-8">
+              <Link key={a.slug} to="/journal/$slug" params={{ slug: a.slug }} className="group reveal block border-t border-graphite/20 pt-8">
                 <div className="overflow-hidden bg-stone">
                   <img
                     src={[j2, j3, j1][i]}
                     alt={a.title}
-                    className="aspect-[4/3] w-full object-cover transition-transform duration-[1400ms] ease-out hover:scale-[1.04]"
+                    className="aspect-[4/3] w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.04]"
                     loading="lazy"
                   />
                 </div>
@@ -59,7 +55,7 @@ function Journal() {
                 <span className="mt-5 inline-flex items-center gap-3 text-[10px] tracking-[0.42em] uppercase text-olive">
                   Ler mais <span aria-hidden>→</span>
                 </span>
-              </article>
+              </Link>
             ))}
           </div>
         </div>

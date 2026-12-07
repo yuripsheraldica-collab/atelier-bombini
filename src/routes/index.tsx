@@ -1,15 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout, OliveBand, Eyebrow } from "@/components/SiteLayout";
-import doctorAsset from "@/assets/dra-amanda-home.jpg.asset.json";
-import clinic from "@/assets/clinic.jpg";
+import doctor from "@/assets/dra-amanda-home.webp";
+import consultorio from "@/assets/consultorio.webp";
+import salaMonograma from "@/assets/sala-monograma.webp";
+import clinicaDetalhes from "@/assets/clinica-detalhes.webp";
+import salaTecnologia from "@/assets/sala-tecnologia.webp";
 import reception from "@/assets/clinic-reception.jpg";
-import room from "@/assets/clinic-room.jpg";
 import facial from "@/assets/facial.jpg";
 import corporal from "@/assets/corporal.jpg";
 import skincare from "@/assets/skincare.jpg";
-import tecnologia from "@/assets/tecnologia.jpg";
 
-const doctor = doctorAsset.url;
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -61,7 +61,7 @@ function Home() {
               <div className="absolute -bottom-6 left-6 hidden bg-[#f5f2ea] px-6 py-4 lg:block">
                 <p className="text-[10px] tracking-[0.42em] uppercase text-olive">Dra. Amanda Bombini</p>
                 <p className="mt-1 text-[11px] tracking-[0.18em] text-muted-foreground">
-                  CRM/SP · Medicina Estética
+                  CRM/SP 157.416 · Medicina Estética
                 </p>
               </div>
             </div>
@@ -207,7 +207,7 @@ function Home() {
             </Link>
           </div>
           <div className="lg:col-span-7 reveal">
-            <img src={tecnologia} alt="Tecnologia" className="h-[70vh] w-full object-cover" loading="lazy" />
+            <img src={salaTecnologia} alt="Sala de tecnologia com equipamentos e maca" className="aspect-[3/4] w-full object-cover object-[50%_60%] sm:aspect-[4/3] lg:aspect-auto lg:h-[70vh]" loading="lazy" />
           </div>
         </div>
       </section>
@@ -264,9 +264,14 @@ function Home() {
               </Link>
             </div>
             <div className="lg:col-span-8 grid grid-cols-2 gap-3 lg:gap-5">
-              {[reception, room, clinic, skincare].map((src, i) => (
-                <div key={i} className="reveal overflow-hidden bg-stone">
-                  <img src={src} alt="Clínica" className="aspect-[4/5] w-full object-cover transition-transform duration-[1400ms] hover:scale-[1.04]" loading="lazy" />
+              {[
+                { src: consultorio, pos: "object-[50%_72%]", alt: "Consultório com mesa, orquídea e poltronas verdes" },
+                { src: salaMonograma, pos: "object-right", alt: "Sala de atendimento com monograma A" },
+                { src: clinicaDetalhes, pos: "object-[45%_80%]", alt: "Poltrona, quadro e bandeja" },
+                { src: reception, pos: "object-center", alt: "Recepção da clínica" },
+              ].map((g) => (
+                <div key={g.alt} className="reveal overflow-hidden bg-stone">
+                  <img src={g.src} alt={g.alt} className={`aspect-[4/5] w-full object-cover ${g.pos} transition-transform duration-[1400ms] hover:scale-[1.04]`} loading="lazy" />
                 </div>
               ))}
             </div>
@@ -287,7 +292,7 @@ function Home() {
           <div className="mt-12 flex flex-wrap items-center justify-center gap-6">
             <Link to="/contato" className="btn-olive">Agendar Avaliação</Link>
             <a
-              href="https://wa.me/5511899999999"
+              href="https://wa.me/5519995683512"
               target="_blank"
               rel="noreferrer"
               className="link-underline text-[11px] tracking-[0.32em] uppercase text-graphite/80"

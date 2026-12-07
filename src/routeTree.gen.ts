@@ -11,12 +11,12 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TratamentosRouteImport } from './routes/tratamentos'
 import { Route as TecnologiaRouteImport } from './routes/tecnologia'
-import { Route as ResultadosRouteImport } from './routes/resultados'
 import { Route as JournalRouteImport } from './routes/journal'
 import { Route as DraAmandaRouteImport } from './routes/dra-amanda'
 import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as ClinicaRouteImport } from './routes/clinica'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as JournalSlugRouteImport } from './routes/journal_.$slug'
 
 const TratamentosRoute = TratamentosRouteImport.update({
   id: '/tratamentos',
@@ -26,11 +26,6 @@ const TratamentosRoute = TratamentosRouteImport.update({
 const TecnologiaRoute = TecnologiaRouteImport.update({
   id: '/tecnologia',
   path: '/tecnologia',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ResultadosRoute = ResultadosRouteImport.update({
-  id: '/resultados',
-  path: '/resultados',
   getParentRoute: () => rootRouteImport,
 } as any)
 const JournalRoute = JournalRouteImport.update({
@@ -58,6 +53,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const JournalSlugRoute = JournalSlugRouteImport.update({
+  id: '/journal_/$slug',
+  path: '/journal/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -65,9 +65,9 @@ export interface FileRoutesByFullPath {
   '/contato': typeof ContatoRoute
   '/dra-amanda': typeof DraAmandaRoute
   '/journal': typeof JournalRoute
-  '/resultados': typeof ResultadosRoute
   '/tecnologia': typeof TecnologiaRoute
   '/tratamentos': typeof TratamentosRoute
+  '/journal/$slug': typeof JournalSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -75,9 +75,9 @@ export interface FileRoutesByTo {
   '/contato': typeof ContatoRoute
   '/dra-amanda': typeof DraAmandaRoute
   '/journal': typeof JournalRoute
-  '/resultados': typeof ResultadosRoute
   '/tecnologia': typeof TecnologiaRoute
   '/tratamentos': typeof TratamentosRoute
+  '/journal/$slug': typeof JournalSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -86,9 +86,9 @@ export interface FileRoutesById {
   '/contato': typeof ContatoRoute
   '/dra-amanda': typeof DraAmandaRoute
   '/journal': typeof JournalRoute
-  '/resultados': typeof ResultadosRoute
   '/tecnologia': typeof TecnologiaRoute
   '/tratamentos': typeof TratamentosRoute
+  '/journal_/$slug': typeof JournalSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -98,9 +98,9 @@ export interface FileRouteTypes {
     | '/contato'
     | '/dra-amanda'
     | '/journal'
-    | '/resultados'
     | '/tecnologia'
     | '/tratamentos'
+    | '/journal/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -108,9 +108,9 @@ export interface FileRouteTypes {
     | '/contato'
     | '/dra-amanda'
     | '/journal'
-    | '/resultados'
     | '/tecnologia'
     | '/tratamentos'
+    | '/journal/$slug'
   id:
     | '__root__'
     | '/'
@@ -118,9 +118,9 @@ export interface FileRouteTypes {
     | '/contato'
     | '/dra-amanda'
     | '/journal'
-    | '/resultados'
     | '/tecnologia'
     | '/tratamentos'
+    | '/journal_/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -129,9 +129,9 @@ export interface RootRouteChildren {
   ContatoRoute: typeof ContatoRoute
   DraAmandaRoute: typeof DraAmandaRoute
   JournalRoute: typeof JournalRoute
-  ResultadosRoute: typeof ResultadosRoute
   TecnologiaRoute: typeof TecnologiaRoute
   TratamentosRoute: typeof TratamentosRoute
+  JournalSlugRoute: typeof JournalSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -148,13 +148,6 @@ declare module '@tanstack/react-router' {
       path: '/tecnologia'
       fullPath: '/tecnologia'
       preLoaderRoute: typeof TecnologiaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/resultados': {
-      id: '/resultados'
-      path: '/resultados'
-      fullPath: '/resultados'
-      preLoaderRoute: typeof ResultadosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/journal': {
@@ -192,6 +185,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/journal_/$slug': {
+      id: '/journal_/$slug'
+      path: '/journal/$slug'
+      fullPath: '/journal/$slug'
+      preLoaderRoute: typeof JournalSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -201,9 +201,9 @@ const rootRouteChildren: RootRouteChildren = {
   ContatoRoute: ContatoRoute,
   DraAmandaRoute: DraAmandaRoute,
   JournalRoute: JournalRoute,
-  ResultadosRoute: ResultadosRoute,
   TecnologiaRoute: TecnologiaRoute,
   TratamentosRoute: TratamentosRoute,
+  JournalSlugRoute: JournalSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

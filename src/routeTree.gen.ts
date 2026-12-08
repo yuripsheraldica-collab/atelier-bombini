@@ -9,38 +9,18 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as TratamentosRouteImport } from './routes/tratamentos'
-import { Route as TecnologiaRouteImport } from './routes/tecnologia'
-import { Route as JournalRouteImport } from './routes/journal'
-import { Route as DraAmandaRouteImport } from './routes/dra-amanda'
-import { Route as ContatoRouteImport } from './routes/contato'
-import { Route as ClinicaRouteImport } from './routes/clinica'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ClinicaRouteImport } from './routes/clinica'
+import { Route as ContatoRouteImport } from './routes/contato'
+import { Route as DraAmandaRouteImport } from './routes/dra-amanda'
+import { Route as JournalRouteImport } from './routes/journal'
+import { Route as TecnologiaRouteImport } from './routes/tecnologia'
+import { Route as TratamentosRouteImport } from './routes/tratamentos'
 import { Route as JournalSlugRouteImport } from './routes/journal_.$slug'
 
-const TratamentosRoute = TratamentosRouteImport.update({
-  id: '/tratamentos',
-  path: '/tratamentos',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TecnologiaRoute = TecnologiaRouteImport.update({
-  id: '/tecnologia',
-  path: '/tecnologia',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const JournalRoute = JournalRouteImport.update({
-  id: '/journal',
-  path: '/journal',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DraAmandaRoute = DraAmandaRouteImport.update({
-  id: '/dra-amanda',
-  path: '/dra-amanda',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ContatoRoute = ContatoRouteImport.update({
-  id: '/contato',
-  path: '/contato',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ClinicaRoute = ClinicaRouteImport.update({
@@ -48,9 +28,29 @@ const ClinicaRoute = ClinicaRouteImport.update({
   path: '/clinica',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const ContatoRoute = ContatoRouteImport.update({
+  id: '/contato',
+  path: '/contato',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DraAmandaRoute = DraAmandaRouteImport.update({
+  id: '/dra-amanda',
+  path: '/dra-amanda',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JournalRoute = JournalRouteImport.update({
+  id: '/journal',
+  path: '/journal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TecnologiaRoute = TecnologiaRouteImport.update({
+  id: '/tecnologia',
+  path: '/tecnologia',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TratamentosRoute = TratamentosRouteImport.update({
+  id: '/tratamentos',
+  path: '/tratamentos',
   getParentRoute: () => rootRouteImport,
 } as any)
 const JournalSlugRoute = JournalSlugRouteImport.update({
@@ -136,39 +136,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/tratamentos': {
-      id: '/tratamentos'
-      path: '/tratamentos'
-      fullPath: '/tratamentos'
-      preLoaderRoute: typeof TratamentosRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/tecnologia': {
-      id: '/tecnologia'
-      path: '/tecnologia'
-      fullPath: '/tecnologia'
-      preLoaderRoute: typeof TecnologiaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/journal': {
-      id: '/journal'
-      path: '/journal'
-      fullPath: '/journal'
-      preLoaderRoute: typeof JournalRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/dra-amanda': {
-      id: '/dra-amanda'
-      path: '/dra-amanda'
-      fullPath: '/dra-amanda'
-      preLoaderRoute: typeof DraAmandaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/contato': {
-      id: '/contato'
-      path: '/contato'
-      fullPath: '/contato'
-      preLoaderRoute: typeof ContatoRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/clinica': {
@@ -178,11 +150,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ClinicaRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/contato': {
+      id: '/contato'
+      path: '/contato'
+      fullPath: '/contato'
+      preLoaderRoute: typeof ContatoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dra-amanda': {
+      id: '/dra-amanda'
+      path: '/dra-amanda'
+      fullPath: '/dra-amanda'
+      preLoaderRoute: typeof DraAmandaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/journal': {
+      id: '/journal'
+      path: '/journal'
+      fullPath: '/journal'
+      preLoaderRoute: typeof JournalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tecnologia': {
+      id: '/tecnologia'
+      path: '/tecnologia'
+      fullPath: '/tecnologia'
+      preLoaderRoute: typeof TecnologiaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tratamentos': {
+      id: '/tratamentos'
+      path: '/tratamentos'
+      fullPath: '/tratamentos'
+      preLoaderRoute: typeof TratamentosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/journal_/$slug': {

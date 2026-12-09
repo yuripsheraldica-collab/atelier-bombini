@@ -245,11 +245,13 @@ export function PageHero({
   title,
   subtitle,
   image,
+  imageClass = "object-cover",
 }: {
   eyebrow: string;
   title: string;
   subtitle?: string;
   image: string;
+  imageClass?: string;
 }) {
   return (
     <section className="relative pt-32 pb-16 lg:pt-40 lg:pb-24">
@@ -269,7 +271,7 @@ export function PageHero({
           <img
             src={image}
             alt={title}
-            className="h-[60vh] w-full object-cover lg:h-[75vh]"
+            className={`h-[60vh] w-full lg:h-[75vh] ${imageClass}`}
             loading="lazy"
           />
         </div>

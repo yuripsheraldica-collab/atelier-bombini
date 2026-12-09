@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout, OliveBand, Eyebrow, PageHero } from "@/components/SiteLayout";
-import clinic from "@/assets/clinic.jpg";
+import clinicHero from "@/assets/sala-monograma-2.webp";
 import skincare from "@/assets/skincare.jpg";
 
 export const Route = createFileRoute("/clinica")({
@@ -20,7 +20,8 @@ function Clinica() {
         eyebrow="A Clínica"
         title={"Uma experiência única, pensada em cada detalhe."}
         subtitle="Excelência médica, tecnologia avançada e atendimento humanizado em um espaço criado para o seu bem-estar."
-        image={clinic}
+        image={clinicHero}
+        imageClass="object-cover object-[78%_50%] lg:object-[72%_50%]"
       />
 
       <OliveBand

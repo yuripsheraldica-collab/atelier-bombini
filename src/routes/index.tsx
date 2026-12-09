@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout, OliveBand, Eyebrow } from "@/components/SiteLayout";
 import doctor from "@/assets/dra-amanda-home.webp";
+import doctorAmarela from "@/assets/dra-amanda-amarela.webp";
 import consultorio from "@/assets/consultorio.webp";
 import salaMonograma from "@/assets/sala-monograma.webp";
 import clinicaDetalhes from "@/assets/clinica-detalhes.webp";
@@ -52,7 +53,7 @@ function Home() {
           <div className="lg:col-span-6 reveal">
             <div className="relative">
               <img
-                src={doctor}
+                src={doctorAmarela}
                 alt="Dra. Amanda Bombini"
                 width={1200}
                 height={1500}
